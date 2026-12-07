@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Sights</title>
+    <link rel="icon" type="image/x-icon" href="images/bread.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+ 
+    <!-- Header Section -->
+    <header>
+        <div class="logo-group">
+            <span class="hamburger-menu" onclick="openNav()">&#9776;</span>
+            <img src="images/bread.png" alt="Shop Logo" class="logo-image" onclick="window.location.href='index.html';">
+            <div class="logo">Tourist Sights</div>
+        </div>
+
+        <!-- Right Side Icons -->
+        <div class="header-icons">
+            <div class="search-container" style="display: flex; align-items: center; gap: 5px;">
+            <img src="images/search.png" alt="Search_Icon" class="search-icon" onclick="openSearch()">
+        </div>
+        <div class="cart-icon-wrapper">
+            <img src="images/cart.png" alt="Shopping Cart" class="svg-icon" onclick="openCart()">
+            <span id="cart-count">0</span>
+        </div>
+        </div>
+    </header>
+
+    <!-- Side Navigation -->
+    <div id="mySidenav" class="sidenav">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    <a href="index.html">Home</a>
+    <a href="services.html">Our Services</a>
+    <a href="https://www.facebook.com/">Contact Us</a>
+        <div class="sidenav-logo">
+            <img src="images/bread.png" alt="Tourist Sights Logo" class="logo-image">
+            <span class="logo">Tourist Sights</span>
+        </div>
+    </div>
+ 
+
+    <!-- Booking Cart -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="closeCart()">&times;</span>
+            <h2 class="headline-modal">Booking</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Total: </strong><span id="cartTotal">₱0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Confirm Booking</button>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div id="searchModal" class="search-modal">
+        <div class="search-content">
+            <span class="close-search" onclick="closeSearch()">&times;</span>
+            <h2 class="headline-modal">Search Services</h2>
+            <form onsubmit="submitSearch(event)">
+                <input type="text" id="searchInput" placeholder="What are you looking forward to today?" class="search-input">
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Details Modal -->
+    <div id="serviceModal" class="service-modal">
+        <div class="service-content">
+            <span class="close-service" onclick="closeService()">&times;</span>
+            <h2 class="headline-modal">Services Details</h2> 
+            <div id="serviceDetails"></div>
+            <button id="serviceAddButton" class="add-service-btn">Add to Booking</button>
+        </div>
+    </div>
+ 
+    <!-- Main Destinations Section -->
+    <main class="story-main">
+        <section class="story-section-text">
+        <div class="story-section-image">
+        <h1 class="headline-text">Our Story</h1> <br> <br>
+        <p class="headline_descrip">Welcome to Tourist Sights, your one-stop destination for all things touristy!</p> <br>
+        <p class="headline_descrip">Discover memorable places across the Philippines with Tourist Sights. Explore beautiful beaches, historic landmarks, and mountain destinations, with travel services to help you plan your next trip.</p>
+        </div>
+        </section>
+        <section>
+         <h2 class="sub-headline-text">Our Other Popular Booking Destinations</h2>
+       
+        <div class="service-grid">
+
+            <!-- Destination 1 -->
+            <div class="service-card" onclick="openServiceDetails('Boracay', 13000.00)">
+                <img src="images/ensaymada.png" alt="Boracay" class="service-image">
+                <h3 class="service-title">Boracay</h3>
+                <p class="service-price">₱13,000.00</p>
+            </div>
+ 
+            <!-- Destination 2 -->
+            <div class="service-card" onclick="openServiceDetails('Palawan', 24455.00)">
+                <img src="images/Hopia.png" alt="Palawan" class="service-image">
+                <h3 class="service-title">Palawan</h3>
+                <p class="service-price">₱24,455.00</p>
+            </div>
+ 
+            <!-- Destination 3 -->
+            <div class="service-card" onclick="openServiceDetails('Antipolo', 10670.00)">
+                <img src="images/Buko_Pie.png" alt="Antipolo" class="service-image">
+                <h3 class="service-title">Antipolo</h3>
+                <p class="service-price">₱10,670.00</p>
+            </div>
+            <button class="view-services-btn" style="grid-column: 1 / -1; margin: 0 auto;" onclick="window.location.href='services.html'">Check Our Services</button>
+        </div>
+        </section>
+    </main>
+    
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 Tourist Sights. All rights reserved.</p>
+        <div class="footer-icons">
+            <img src="images/twitter.png" alt="Twitter_Icon" class="svg-icon" onclick="window.location.href='https://x.com/home';">
+            <img src="images/facebook.png" alt="Facebook_Icon" class="svg-icon" onclick="window.location.href='https://www.facebook.com/';">
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-notification" class="toast"></div>
+    </body>
+</html>
