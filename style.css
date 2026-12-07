@@ -54,7 +54,7 @@ header {
 	transform: scale(1.2);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 800px) {
     .logo-group .logo-image {
         display: none;
     }
@@ -128,9 +128,7 @@ header {
 
 .logo-image {
     height: 40px;
-    width: 50px;
-    padding-left: 5px;
-    padding-right: 5px;
+    width: auto;
 	cursor: pointer;
 }
 
@@ -257,7 +255,7 @@ h2 {
 	cursor: pointer;
 	width: 40%;
 	transition: background-color 0.2s;
-    margin: 0 auto;
+    margin: 20px auto 0;
     align-items: center;
     justify-content: center;
 }
@@ -294,7 +292,7 @@ footer {
 .story-section-image {
 	background-image:
         linear-gradient(rgba(27, 21, 21, 0.8), rgba(92, 75, 75, 0.8)),
-        url("images/background_bread.png");
+        url("Images/BG.jpeg");
 	width: 100%;
 	padding: 60px;
     min-height: 600px;
