@@ -11,7 +11,6 @@
 </head>
 <body>
  
-    <!-- Header Section -->
     <header>
         <div class="logo-group">
             <span class="hamburger-menu" onclick="openNav()">&#9776;</span>
@@ -19,7 +18,6 @@
             <div class="logo">Tourist Sights</div>
         </div>
 
-        <!-- Right Side Icons -->
         <div class="header-icons">
             <div class="search-container" style="display: flex; align-items: center; gap: 5px;">
             <img src="images/search.png" alt="Search_Icon" class="search-icon" onclick="openSearch()">
@@ -31,7 +29,6 @@
         </div>
     </header>
 
-    <!-- Side Navigation -->
     <div id="mySidenav" class="sidenav">
     <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
     <a href="index.html">Home</a>
@@ -44,7 +41,6 @@
     </div>
  
 
-    <!-- Booking Cart -->
     <div id="cartModal" class="cart-modal">
         <div class="cart-content">
             <span class="close-cart" onclick="closeCart()">&times;</span>
@@ -57,7 +53,6 @@
         </div>
     </div>
 
-    <!-- Search Bar -->
     <div id="searchModal" class="search-modal">
         <div class="search-content">
             <span class="close-search" onclick="closeSearch()">&times;</span>
@@ -68,7 +63,6 @@
         </div>
     </div>
 
-    <!-- Service Details Modal -->
     <div id="serviceModal" class="service-modal">
         <div class="service-content">
             <span class="close-service" onclick="closeService()">&times;</span>
@@ -78,7 +72,6 @@
         </div>
     </div>
  
-    <!-- Main Destinations Section -->
     <main class="story-main">
         <section class="story-section-text">
         <div class="story-section-image">
@@ -93,21 +86,18 @@
        
         <div class="service-grid">
 
-            <!-- Destination 1 -->
             <div class="service-card" onclick="openServiceDetails('Boracay', 13000.00)">
                 <img src="Images/Boracay.jpeg" alt="Boracay" class="service-image">
                 <h3 class="service-title">Boracay</h3>
                 <p class="service-price">₱13,000.00</p>
             </div>
  
-            <!-- Destination 2 -->
             <div class="service-card" onclick="openServiceDetails('Palawan', 24455.00)">
                 <img src="Images/Palawan.jpeg" alt="Palawan" class="service-image">
                 <h3 class="service-title">Palawan</h3>
                 <p class="service-price">₱24,455.00</p>
             </div>
  
-            <!-- Destination 3 -->
             <div class="service-card" onclick="openServiceDetails('Antipolo', 10670.00)">
                 <img src="Images/Antipolo.jpeg" alt="Antipolo" class="service-image">
                 <h3 class="service-title">Antipolo</h3>
@@ -116,9 +106,41 @@
             <button class="view-services-btn" style="grid-column: 1 / -1; margin: 0 auto;" onclick="window.location.href='services.html'">Check Our Services</button>
         </div>
         </section>
+        <section class="customer-info-section" aria-labelledby="customer-info-heading">
+            <h2 class="sub-headline-text" id="customer-info-heading">Customer Information</h2>
+            <p class="customer-info-intro">Tell us who is traveling and where you would like to go.</p>
+            <form id="customerInfoForm" class="customer-info-form">
+                <div class="customer-info-field">
+                    <label for="customerName">Full name</label>
+                    <input id="customerName" name="customerName" type="text" autocomplete="name" required>
+                </div>
+                <div class="customer-info-field">
+                    <label for="customerEmail">Email address</label>
+                    <input id="customerEmail" name="customerEmail" type="email" autocomplete="email" required>
+                </div>
+                <div class="customer-info-field">
+                    <label for="customerDestination">Destination</label>
+                    <select id="customerDestination" name="customerDestination" required>
+                        <option value="">Choose a destination</option>
+                        <option value="Boracay">Boracay</option>
+                        <option value="Palawan">Palawan</option>
+                        <option value="Antipolo">Antipolo</option>
+                        <option value="Baguio">Baguio</option>
+                        <option value="Intramuros">Intramuros</option>
+                        <option value="Ilocos Norte">Ilocos Norte</option>
+                    </select>
+                </div>
+                <div class="customer-info-field">
+                    <label for="travelerCount">Number of travelers (1 to 10)</label>
+                    <input id="travelerCount" name="travelerCount" type="number" step="any" inputmode="numeric" required>
+                </div>
+                <button class="customer-info-submit" type="submit">Send travel request</button>
+                <p id="customerInfoError" class="customer-info-message customer-info-error" role="alert" aria-live="assertive"></p>
+                <p id="customerInfoConfirmation" class="customer-info-message customer-info-confirmation" role="status" aria-live="polite"></p>
+            </form>
+        </section>
     </main>
     
-    <!-- Footer Section -->
     <footer>
         <p>&copy; 2026 Tourist Sights. All rights reserved.</p>
         <div class="footer-icons">
@@ -127,7 +149,6 @@
         </div>
     </footer>
 
-    <!-- Toast Notification Container -->
     <div id="toast-notification" class="toast"></div>
     </body>
 </html>

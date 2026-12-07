@@ -1,4 +1,3 @@
-/* Basic Reset */
 * {
 	margin: 0;
 	padding: 0;
@@ -12,7 +11,6 @@ body {
 	min-height: 100vh;
 }
 
-/* Navigation Bar */
 header {
 	color: #2D1D1B;
   background-color: #266abd;
@@ -60,7 +58,6 @@ header {
     }
 }
 
-/* Sidebar Navigation */
 .sidenav {
   height: 100%;
   width: 0;
@@ -113,7 +110,6 @@ header {
 }
 
 
-/* Button Styles */
 .button {
 	font-size: 12px;
   border-color: white;
@@ -166,7 +162,6 @@ header {
 	transform: scale(1.2);
 }
 
-/* Main Content Area */
 main {
 	background-color: #f4f7f6;
 	min-height: 80vh;
@@ -185,7 +180,6 @@ h2 {
 	color: #333;
 }
 
-/* Service Grid Layout */
 .service-grid {
 	align-items: center;
 	display: grid;
@@ -197,7 +191,6 @@ h2 {
 	padding: 20px;
 }
 
-/* Individual Service Card */
 .service-card {
 	padding: 20px;
 	text-align: center;
@@ -264,7 +257,6 @@ h2 {
 	background-color: #1135c3;
 }
 
-/* Footer */
 footer {
 	color: white;
     background-color: #266abd;
@@ -279,7 +271,6 @@ footer {
 	gap: 15px;
 }
 
-/* Story Section */
 .story-section-text {
 	text-align: center;
 	width: 100%;
@@ -308,7 +299,79 @@ footer {
 	margin-right: auto;
 }
 
-/* Headline and Sub-headline Styles */
+.customer-info-section {
+	padding: 32px 20px 48px;
+}
+
+.customer-info-section .sub-headline-text {
+	margin: 0 0 20px;
+	padding-left: 0;
+	padding-right: 0;
+	text-align: left;
+}
+
+.customer-info-intro {
+	max-width: 700px;
+	margin: 0 0 20px;
+	text-align: left;
+	line-height: 1.5;
+}
+
+.customer-info-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	max-width: 760px;
+	margin: 0;
+}
+
+.customer-info-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	color: #333;
+}
+
+.customer-info-field input,
+.customer-info-field select {
+	width: 100%;
+	min-width: 0;
+	padding: 10px 12px;
+	border: 1px solid #bbb;
+	border-radius: 4px;
+	font-size: 16px;
+}
+
+.customer-info-submit {
+	grid-column: 1 / -1;
+	justify-self: start;
+	width: min(100%, 220px);
+	padding: 10px 20px;
+	border: 0;
+	border-radius: 5px;
+	background-color: #266abd;
+	color: white;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.customer-info-submit:hover {
+	background-color: #1135c3;
+}
+
+.customer-info-message {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+.customer-info-error {
+	color: #b42318;
+}
+
+.customer-info-confirmation {
+	color: #176b3a;
+}
+
 .headline-text {
 	font-size: 40px;
 	padding-top : 20px;
@@ -330,7 +393,6 @@ footer {
 	line-height: 1.2;		
 }
 
-/* Button Styles for View Services Button */
 .view-services-btn {
 	background-color: #266abd;  
 	color: white;
@@ -348,7 +410,6 @@ footer {
 	background-color: #1135c3;
 }
 
-/* Booking Cart Modal Styles */
 .cart-modal {
     display: none;
     position: fixed;
@@ -431,7 +492,6 @@ footer {
 .headline-modal {
 	padding-top: 5px;
 }
-/* Search Modal Styles */
 .search-modal {
 	display: none;
 	position: fixed;
@@ -475,7 +535,6 @@ footer {
 	font-size: 14px;
 }
 
-/* Service Details Modal Styles */
 .service-modal {
     display: none;
     position: fixed;
@@ -512,7 +571,6 @@ footer {
 
 
 
-/* Quantity Control Styles */
 .cart-item {
     display: flex;
     justify-content: space-between;
@@ -586,6 +644,11 @@ footer {
         gap: 20px;
     }
 
+	.customer-info-form {
+		grid-template-columns: 1fr;
+		padding: 18px;
+	}
+
     .service-image {
         width: 100%;
         max-width: 300px;
@@ -600,7 +663,6 @@ footer {
     }
 }
 
-/* Toast Notification Styles */
 .toast {
     visibility: hidden;
     min-width: 250px;

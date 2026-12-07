@@ -1,9 +1,32 @@
-// Load saved cart from localStorage
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-// Sync cart counter badge on page load
 document.addEventListener('DOMContentLoaded', () => {
     updateCartCountBadge();
+
+    const customerInfoForm = document.getElementById('customerInfoForm');
+    if (customerInfoForm) {
+        customerInfoForm.addEventListener('submit', event => {
+            event.preventDefault();
+
+            const formData = new FormData(customerInfoForm);
+            const customerName = String(formData.get('customerName') ?? '').trim();
+            const customerEmail = String(formData.get('customerEmail') ?? '').trim();
+            const destination = String(formData.get('customerDestination') ?? '');
+            const travelerCount = Number(formData.get('travelerCount'));
+            const errorMessage = document.getElementById('customerInfoError');
+            const confirmation = document.getElementById('customerInfoConfirmation');
+
+            errorMessage.textContent = '';
+            confirmation.textContent = '';
+
+            if (!Number.isInteger(travelerCount) || travelerCount < 1 || travelerCount > 10) {
+                errorMessage.textContent = 'Enter a whole number of travelers from 1 to 10.';
+                return;
+            }
+
+            confirmation.textContent = `Thanks, ${customerName}! Your request for ${travelerCount} traveler(s) to ${destination} is received. We will contact you at ${customerEmail}.`;
+        });
+    }
 
     const searchQuery = new URLSearchParams(window.location.search).get('search');
     if (searchQuery) {
@@ -13,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Save cart to browser storage
 function saveCart() {
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCountBadge();
@@ -28,7 +50,6 @@ function updateCartCountBadge() {
     }
 }
 
-// Add item quantity
 function addToCart(serviceName, price) {
     const existingIndex = cart.findIndex(item => item.name === serviceName);
     
@@ -40,13 +61,11 @@ function addToCart(serviceName, price) {
     
     saveCart();
     
-    // Notification
     showToast(serviceName + " added to your booking!");
     
     updateCartUI();
 }
 
-// Increase or decrease item quantity from inside cart
 function changeQuantity(index, delta) {
     cart[index].quantity += delta;
     if (cart[index].quantity <= 0) {
@@ -62,7 +81,6 @@ function removeFromCart(index) {
     updateCartUI();
 }
 
-// Side navigation logic
 function openNav() {
     document.getElementById("mySidenav").style.width = "250px";
     let mainEl = document.getElementById("main") || document.querySelector("main");
@@ -77,7 +95,6 @@ function closeNav() {
     document.body.style.backgroundColor = "white";
 }
 
-// Booking cart logic
 function openCart() {
     document.getElementById("cartModal").style.display = "block";
     updateCartUI();
@@ -122,7 +139,6 @@ function updateCartUI() {
     cartTotalElement.innerText = "₱" + total.toFixed(2);
 }
 
-// Checkout
 function checkout() {
     if (cart.length === 0) {
         showToast("Your cart is empty!");
@@ -135,7 +151,6 @@ function checkout() {
     }
 }
 
-// Live service search filter
 function filterServices(query) {
     const filter = query.toLowerCase().trim();
     const cards = document.querySelectorAll('.service-card');
@@ -158,7 +173,6 @@ function filterServices(query) {
     if (noResults) noResults.style.display = matchingServices === 0 ? "block" : "none";
 }
 
-// Displays notification
 function showToast(message) {
     const toast = document.getElementById("toast-notification");
     if (!toast) return;
@@ -166,13 +180,11 @@ function showToast(message) {
     toast.innerText = message;
     toast.classList.add("show");
     
-    // Hide the notification after 3 seconds
     setTimeout(() => {
         toast.classList.remove("show");
     }, 3000);
 }
 
-// Search Modal logic
 function submitSearch(event) {
     event.preventDefault();
     const query = document.getElementById('searchInput').value.trim();
@@ -187,7 +199,6 @@ function closeSearch() {
     document.getElementById("searchModal").style.display = "none";
 }
 
-// Service details modal logic
 const serviceDescriptions = {
     "Antipolo": "A pilgrimage destination known for its cathedral, mountain views, and local art.",
     "Baguio": "A mountain city known for its cool climate, pine forests, and scenic parks.",
